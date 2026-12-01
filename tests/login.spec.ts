@@ -3,6 +3,7 @@ import { LoginPage } from "../pages/LoginPage";
 
 test.describe("SauceDemo - Login", () => {
   let loginPage: LoginPage;
+  
   test.beforeEach(async ({ page }) => {
     loginPage = new LoginPage(page);
     await loginPage.goto();
