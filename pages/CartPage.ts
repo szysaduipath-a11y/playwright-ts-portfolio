@@ -12,4 +12,8 @@ export class CartPage {
   getItemByName(name: string): Locator {
     return this.page.getByText(name);
   }
+
+  async proceedToCheckout() {
+    await this.checkoutButton.click();
+  }
 }
