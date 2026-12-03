@@ -8,6 +8,9 @@ export class InventoryPage {
   readonly firstItemRemoveButton: Locator;
   readonly cartBadge: Locator;
   readonly cartLink: Locator;
+  readonly productSort: Locator;
+  readonly allProductNames: Locator;
+  readonly allProductPrices: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -21,6 +24,9 @@ export class InventoryPage {
     });
     this.cartBadge = page.locator(".shopping_cart_badge");
     this.cartLink = page.locator(".shopping_cart_link");
+    this.productSort = page.locator('[data-test="product-sort-container"]');
+    this.allProductNames = page.locator('[data-test="inventory-item-name"]');
+    this.allProductPrices = page.locator('[data-test="inventory-item-price"]');
   }
 
   async getFirstItemName(): Promise<string> {
@@ -37,5 +43,18 @@ export class InventoryPage {
 
   async goToCart() {
     await this.cartLink.click();
+  }
+
+  async chooseSortingType(sortingType: string) {
+    await this.productSort.selectOption(sortingType);
+  }
+
+  async getAllProductNames(): Promise<string[]> {
+    return await this.allProductNames.allInnerTexts();
+  }
+
+  async getAllProductPrices(): Promise<number[]> {
+    const priceTexts = await this.allProductPrices.allInnerTexts();
+    return priceTexts.map((price) => Number(price.replace('$', '')));
   }
 }
