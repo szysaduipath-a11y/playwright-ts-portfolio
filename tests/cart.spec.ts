@@ -1,23 +1,16 @@
-import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/LoginPage";
-import { InventoryPage } from "../pages/InventoryPage";
-import { CartPage } from "../pages/CartPage";
+import { test, expect } from "../fixtures/pomFixtures";
+import { USERS } from "../test-data/testData";
 
 test.describe("SauceDemo - Cart", () => {
-  let inventoryPage: InventoryPage;
-  let cartPage: CartPage;
 
-  test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    inventoryPage = new InventoryPage(page);
-    cartPage = new CartPage(page);
+  test.beforeEach(async ({ page, loginPage}) => {
 
     await loginPage.goto();
-    await loginPage.login("standard_user", "secret_sauce");
+    await loginPage.login(USERS.standard.username, USERS.standard.password);
     await expect(page).toHaveURL(/.*inventory.html/);
   });
 
-  test("should add a product to the cart", async ({ page }) => {
+  test("should add a product to the cart", async ({ page, inventoryPage, cartPage }) => {
     const itemName = await inventoryPage.getFirstItemName();
 
     await inventoryPage.addFirstItemToCart();
@@ -28,7 +21,7 @@ test.describe("SauceDemo - Cart", () => {
     await expect(cartPage.getItemByName(itemName)).toBeVisible();
   });
 
-  test("should add a product to the cart and remove it", async () => {
+  test("should add a product to the cart and remove it", async ({ inventoryPage }) => {
     await inventoryPage.addFirstItemToCart();
     await expect(inventoryPage.cartBadge).toHaveText("1");
 

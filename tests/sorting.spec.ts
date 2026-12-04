@@ -1,24 +1,16 @@
-import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/LoginPage";
-import { InventoryPage } from "../pages/InventoryPage";
-import { CartPage } from "../pages/CartPage";
-import { CheckoutPage } from "../pages/CheckoutPage";
+import { test, expect } from "../fixtures/pomFixtures";
+import { USERS } from "../test-data/testData";
 
 test.describe("SauceDemo - Sorting", () => {
-  let checkoutPage: CheckoutPage;
-let inventoryPage: InventoryPage;
-  test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    inventoryPage = new InventoryPage(page);
-    const cartPage = new CartPage(page);
-    checkoutPage = new CheckoutPage(page);
+
+  test.beforeEach(async ({ page, loginPage }) => {
 
     await loginPage.goto();
-    await loginPage.login("standard_user", "secret_sauce");
+    await loginPage.login(USERS.standard.username, USERS.standard.password);
     await expect(page).toHaveURL(/.*inventory.html/);
   });
 
-  test("should sort products by price low to high", async ({ page }) => {
+  test("should sort products by price low to high", async ({ inventoryPage }) => {
     let prices = await inventoryPage.getAllProductPrices();
     prices.sort((a,b) => a - b);
     await inventoryPage.chooseSortingType('lohi');
@@ -26,7 +18,7 @@ let inventoryPage: InventoryPage;
     await expect(sortedNames).toEqual(prices);
   });
 
-    test("should sort products by name Z to A", async ({ page }) => {
+    test("should sort products by name Z to A", async ({ inventoryPage }) => {
     let names = await inventoryPage.getAllProductNames();
     console.log(names);
     names.sort().reverse();
