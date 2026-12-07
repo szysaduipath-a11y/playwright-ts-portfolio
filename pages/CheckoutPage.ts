@@ -17,8 +17,8 @@ export class CheckoutPage {
     this.zipCodeInput = page.getByPlaceholder("Zip/Postal Code");
     this.continueButton = page.getByRole("button", { name: "Continue" });
     this.finishButton = page.getByRole("button", { name: "Finish" });
-    this.errorMessage = page.locator('[data-test="error"]');
-    this.completeHeader = page.locator('[data-test="complete-header"]');
+    this.errorMessage = page.getByTestId("error");
+    this.completeHeader = page.getByTestId("complete-header");
   }
 
   async fillCheckoutForm(firstName: string, lastName: string, zipCode: string) {

@@ -20,9 +20,7 @@ test.describe("SauceDemo - Sorting", () => {
 
     test("should sort products by name Z to A", async ({ inventoryPage }) => {
     let names = await inventoryPage.getAllProductNames();
-    console.log(names);
     names.sort().reverse();
-    console.log(names);
     await inventoryPage.chooseSortingType('za');
     const sortedNames = await inventoryPage.getAllProductNames();
     await expect(sortedNames).toEqual(names);
