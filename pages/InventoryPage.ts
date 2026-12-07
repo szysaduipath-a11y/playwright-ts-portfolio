@@ -14,19 +14,19 @@ export class InventoryPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.firstItem = page.locator(".inventory_item").first();
-    this.firstItemName = this.firstItem.locator(".inventory_item_name");
+    this.firstItem = page.getByTestId("inventory-item").first();
+    this.firstItemName = this.firstItem.getByTestId("inventory-item-name");
     this.firstItemAddButton = this.firstItem.getByRole("button", {
       name: "Add to cart",
     });
     this.firstItemRemoveButton = this.firstItem.getByRole("button", {
       name: "Remove",
     });
-    this.cartBadge = page.locator(".shopping_cart_badge");
-    this.cartLink = page.locator(".shopping_cart_link");
-    this.productSort = page.locator('[data-test="product-sort-container"]');
-    this.allProductNames = page.locator('[data-test="inventory-item-name"]');
-    this.allProductPrices = page.locator('[data-test="inventory-item-price"]');
+    this.cartBadge = page.getByTestId("shopping-cart-badge");
+    this.cartLink = page.getByTestId("shopping-cart-link");
+    this.productSort = page.getByTestId("product-sort-container");
+    this.allProductNames = page.getByTestId("inventory-item-name");
+    this.allProductPrices = page.getByTestId("inventory-item-price");
   }
 
   async getFirstItemName(): Promise<string> {
@@ -45,7 +45,7 @@ export class InventoryPage {
     await this.cartLink.click();
   }
 
-  async chooseSortingType(sortingType: string) {
+  async chooseSortingType(sortingType: ('az' | 'za' | 'lohi' | 'hilo')) {
     await this.productSort.selectOption(sortingType);
   }
 
